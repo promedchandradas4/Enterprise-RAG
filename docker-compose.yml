@@ -1,0 +1,52 @@
+name: enterprise-rag
+
+# The container does not ingest on start. Build or update the index first, then start the API:
+#   docker compose run --rm rag-api python -m rag.ingest
+#   docker compose up -d
+# Set API_KEYS and UI_USERS in .env first; both services require authentication.
+services:
+  rag-api:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DEV_MODE: "false" # overrides .env: a container must never trust client-chosen roles
+    ports:
+      - "8000:8000"
+    volumes:
+      - rag_storage:/app/storage
+  rag-ui:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      rag-api:
+        condition: service_healthy
+    environment:
+      DEV_MODE: "false"
+    command: ["python", "app.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(urllib.request.urlopen('http://127.0.0.1:7860/', timeout=5).status != 200)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    ports:
+      - "7861:7860"
+    volumes:
+      - rag_storage:/app/storage
+  landing:
+    build:
+      context: ./landing
+      dockerfile: Dockerfile
+      args:
+        RAG_APP_URL: ${RAG_APP_URL:-http://localhost:7861}
+        SITE_URL: ${SITE_URL:-}
+    restart: unless-stopped
+    ports:
+      - "4173:4173"
+
+volumes:
+  rag_storage:

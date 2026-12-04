@@ -1,0 +1,47 @@
+# Netlify configuration for the Enterprise RAG landing page.
+#
+# This file lives in landing/, so in Netlify set:
+#   Site configuration > Build & deploy > Base directory = landing
+# Netlify then runs the build here and publishes landing/dist.
+# HTTPS: Netlify provisions a Let's Encrypt certificate for every domain and redirects
+# http:// to https:// automatically once the certificate is active.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page fallback: any path without a matching file serves the home page.
+# Real files (/privacy -> privacy.html, /assets/...) always take precedence.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ----------------------------------------------------------------- security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Browsers must use HTTPS on this host for 2 years. Add "; includeSubDomains" (and later "; preload",
+    # see hstspreload.org) only once every subdomain of your custom domain serves HTTPS.
+    Strict-Transport-Security = "max-age=63072000"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Everything (scripts, styles, fonts, images) is self-hosted. data: is for the small inline SVG icons in CSS.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https: http://localhost:7860 http://localhost:7861 http://127.0.0.1:7860 http://127.0.0.1:7861; frame-ancestors 'self'; upgrade-insecure-requests"
+
+# ----------------------------------------------------------------- caching
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

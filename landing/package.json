@@ -1,0 +1,15 @@
+{
+  "name": "enterprise-rag-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page for Enterprise RAG. Static HTML/CSS/JS, no runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node serve.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

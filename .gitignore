@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.cleanup-backup-*.zip
+.venv/
+__pycache__/
+*.pyc
+storage/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+results*.json
+_notebook_export/
+requirements.lock

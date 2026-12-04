@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise RAG · Cited answers from your company documents</title>
+  <meta name="description" content="Enterprise RAG answers questions from your company documents with a citation for every fact, and enforces role-based access inside the search, so restricted text never reaches the model.">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="{{SITE_URL}}/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Enterprise RAG">
+  <meta property="og:title" content="Enterprise RAG · Cited answers from your company documents">
+  <meta property="og:description" content="Every fact cited. Role-based access enforced inside the search. Self-hosted, works with any OpenAI-compatible model.">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta property="og:image" content="{{SITE_URL}}/assets/img/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Enterprise RAG: cited answers from your company documents">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Enterprise RAG · Cited answers from your company documents">
+  <meta name="twitter:description" content="Every fact cited. Role-based access enforced inside the search. Self-hosted, works with any OpenAI-compatible model.">
+  <meta name="twitter:image" content="{{SITE_URL}}/assets/img/og.jpg">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="container nav__inner">
+      <a class="brand" href="/" aria-label="Enterprise RAG home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs>
+          <rect width="32" height="32" rx="8" fill="url(#bm)"/>
+          <path d="M11 9H8.5v14H11M21 9h2.5v14H21" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="2.6" fill="#fff"/>
+        </svg>
+        <span class="brand__name">Enterprise RAG</span>
+      </a>
+
+      <nav class="nav__links" id="primary-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#security">Security</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--primary btn--sm nav__cta-mobile" href="#get-started">Get started</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="btn btn--primary btn--sm" href="#get-started">Get started</a>
+        <button class="nav__toggle" type="button" aria-controls="primary-nav" aria-expanded="false" data-nav-toggle>
+          <span class="sr-only">Open menu</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>Self-hosted knowledge assistant</p>
+        <h1 id="hero-title" class="hero__title reveal">Answers from your company’s documents. <span class="text-gradient">Cited, and only what each person may see.</span></h1>
+        <p class="hero__lead reveal">Enterprise RAG turns policies, contracts and HR records into an assistant that cites every fact and enforces access rules inside the search itself, so restricted text never reaches the model.</p>
+        <div class="hero__ctas reveal">
+          <a class="btn btn--primary btn--lg" href="#get-started">
+            Get started
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#how-it-works">See how it works</a>
+        </div>
+        <p class="hero__note reveal">Runs on your infrastructure · Any OpenAI-compatible model · REST API and chat UI included</p>
+
+        <!-- Product preview -->
+        <figure class="preview reveal" aria-label="Product preview: a cited answer with its sources">
+          <div class="window">
+            <div class="window__bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <div class="window__url">knowledge.your-company.internal</div>
+            </div>
+            <div class="window__body">
+              <div class="chat">
+                <div class="chat__who">Signed in as <b>sam</b> · access: <b>employee</b></div>
+                <div class="bubble bubble--user">Who founded Insurellm, and which product came first?</div>
+                <div class="bubble bubble--bot">
+                  Insurellm was founded by Avery Lancaster in 2015 <span class="cite">[1]</span>. Its first product was Markellm, a marketplace connecting consumers with insurance providers <span class="cite">[1]</span><span class="cite">[2]</span>.
+                </div>
+                <div class="composer" aria-hidden="true">
+                  <span class="composer__input">Ask about the company, products, contracts, people…</span>
+                  <span class="composer__btn">Ask</span>
+                </div>
+              </div>
+              <aside class="sources" aria-label="Sources">
+                <div class="sources__title">Sources</div>
+                <div class="source">
+                  <div class="source__head"><b>[1]</b> company/about.md <span class="badge badge--public">Public</span><span class="tag-cited">Cited</span></div>
+                  <p>Insurellm was founded by Avery Lancaster in 2015 as an insurance tech startup…</p>
+                </div>
+                <div class="source">
+                  <div class="source__head"><b>[2]</b> products/Markellm.md <span class="badge badge--public">Public</span><span class="tag-cited">Cited</span></div>
+                  <p>Markellm is an innovative two-sided marketplace designed to seamlessly connect consumers with insurance companies.</p>
+                </div>
+                <div class="source source--muted">
+                  <div class="source__head"><b>[3]</b> contracts/… <span class="badge badge--confidential">Confidential</span></div>
+                  <p>Hidden: above this user’s clearance. Never retrieved, never sent to the model.</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <figcaption class="preview__caption">Demo knowledge base: Insurellm, a fictional insurance company that ships with the project.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== TRUST BAR ============================== -->
+    <section class="trust" aria-label="At a glance">
+      <div class="container">
+        <ul class="stats">
+          <li class="stat reveal"><span class="stat__value">4</span><span class="stat__label">access levels, enforced inside retrieval</span></li>
+          <li class="stat reveal"><span class="stat__value">150</span><span class="stat__label">question evaluation suite included</span></li>
+          <li class="stat reveal"><span class="stat__value">4</span><span class="stat__label">file formats: PDF, DOCX, Markdown, TXT</span></li>
+          <li class="stat reveal"><span class="stat__value">0</span><span class="stat__label">re-embeds for unchanged files</span></li>
+        </ul>
+        <div class="providers reveal">
+          <p class="providers__label">Works with any OpenAI-compatible model provider</p>
+          <ul class="providers__list">
+            <li>OpenAI</li><li>Azure OpenAI</li><li>Groq</li><li>OpenRouter</li><li>Ollama</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FEATURES ============================== -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">Features</p>
+          <h2 id="features-title" class="section__title">Everything a company needs from a document assistant</h2>
+          <p class="section__lead">Accurate answers people can check, access rules that hold up in an audit, and the plumbing to run it in production.</p>
+        </header>
+
+        <div class="bento">
+          <article class="card card--xl reveal">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div>
+            <h3 class="card__title">Access control inside the search</h3>
+            <p class="card__text">Each folder gets a level: public, internal, confidential or restricted. Each role gets a clearance. The filter runs inside both the vector search and the keyword search, so a guest’s question can never pull an HR record into the prompt.</p>
+            <div class="levels" aria-label="Access levels and who can read them">
+              <div class="levels__row"><span class="badge badge--public">Public</span><span>Everyone</span></div>
+              <div class="levels__row"><span class="badge badge--internal">Internal</span><span>Employees and up</span></div>
+              <div class="levels__row"><span class="badge badge--confidential">Confidential</span><span>Managers and up</span></div>
+              <div class="levels__row"><span class="badge badge--restricted">Restricted</span><span>HR and admins</span></div>
+            </div>
+          </article>
+
+          <article class="card card--md reveal">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4H5v16h2M17 4h2v16h-2"/><path d="M9.5 9h5M9.5 12h5M9.5 15h3"/></svg></div>
+            <h3 class="card__title">A citation for every fact</h3>
+            <p class="card__text">Answers cite numbered sources like <code>[1]</code> or <code>[2-4]</code>. Only citations that point to a real retrieved chunk are kept, and the cited passages open in the sources panel.</p>
+          </article>
+
+          <article class="card card--md reveal">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/><path d="M8.5 10.5h4"/></svg></div>
+            <h3 class="card__title">Hybrid search</h3>
+            <p class="card__text">Semantic vectors find meaning; BM25 keywords find exact names, IDs and numbers. Reciprocal Rank Fusion merges both.</p>
+          </article>
+
+          <article class="card card--sm reveal">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h7M4 17h9"/><path d="m16 14 3 3-3 3M19 17h-5"/></svg></div>
+            <h3 class="card__title">Rewrite and rerank</h3>
+            <p class="card__text">Follow-ups like “what about his salary?” become standalone queries; a fast model reorders the top candidates.</p>
+          </article>
+
+          <article class="card card--sm reveal">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div>
+            <h3 class="card__title">Incremental indexing</h3>
+            <p class="card__text">A SHA-256 hash per file means only new and changed documents are embedded. A failed run never leaves the index half-updated.</p>
+          </article>
+
+          <article class="card card--sm reveal">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+            <h3 class="card__title">API and chat UI</h3>
+            <p class="card__text">A FastAPI service with API keys mapped to roles, and a chat interface with login, sources panel and access badges.</p>
+          </article>
+
+          <article class="card card--wide reveal">
+            <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <div>
+              <h3 class="card__title">Quality you can measure</h3>
+              <p class="card__text">A 150-question evaluation suite reports MRR, nDCG and keyword coverage for retrieval, and an LLM judge scores accuracy, completeness and relevance, by question category. Compare chunking modes, hybrid search and reranking before you change production.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HOW IT WORKS ============================== -->
+    <section class="section section--subtle" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title" class="section__title">From folder to cited answer in four steps</h2>
+          <p class="section__lead">No new document system to adopt. Point it at the files you already have.</p>
+        </header>
+
+        <div class="how">
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step__num" aria-hidden="true">1</span>
+              <div>
+                <h3 class="step__title">Organise by folder</h3>
+                <p class="step__text">Put documents in folders like <code>products/</code>, <code>contracts/</code> and <code>employees/</code>, and give each folder an access level. Unlisted folders default to restricted.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step__num" aria-hidden="true">2</span>
+              <div>
+                <h3 class="step__title">Index</h3>
+                <p class="step__text">Documents are split at headings, tagged with their access level and embedded. Re-runs only touch files that changed.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step__num" aria-hidden="true">3</span>
+              <div>
+                <h3 class="step__title">Ask</h3>
+                <p class="step__text">The question is rewritten, searched by meaning and by keyword, and reranked. Only chunks within the asker’s clearance are considered.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step__num" aria-hidden="true">4</span>
+              <div>
+                <h3 class="step__title">Verify</h3>
+                <p class="step__text">The answer cites its sources, and the cited passages open beside it so anyone can check the wording.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="demo reveal" data-demo>
+            <div class="demo__head">
+              <p class="demo__label" id="demo-label">Try it: same question, different roles</p>
+              <div class="segmented" role="tablist" aria-labelledby="demo-label">
+                <button type="button" role="tab" id="tab-guest" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-role="guest">Guest</button>
+                <button type="button" role="tab" id="tab-employee" aria-controls="demo-panel" aria-selected="true" data-role="employee">Employee</button>
+                <button type="button" role="tab" id="tab-manager" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-role="manager">Manager</button>
+                <button type="button" role="tab" id="tab-hr" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-role="hr">HR</button>
+              </div>
+            </div>
+            <div class="demo__panel" id="demo-panel" role="tabpanel" aria-labelledby="tab-employee" tabindex="0">
+              <div class="bubble bubble--user">What is Alex Chen’s current salary?</div>
+              <div class="bubble bubble--bot" data-demo-answer aria-live="polite">I couldn’t find anything about that in the documents you can access.</div>
+              <div class="demo__access">
+                <p class="demo__access-title">Folders this role can search</p>
+                <ul class="folders">
+                  <li data-level="0"><span class="folder__name">company/</span><span class="badge badge--public">Public</span></li>
+                  <li data-level="0"><span class="folder__name">products/</span><span class="badge badge--public">Public</span></li>
+                  <li data-level="2" class="is-locked"><span class="folder__name">contracts/</span><span class="badge badge--confidential">Confidential</span></li>
+                  <li data-level="3" class="is-locked"><span class="folder__name">employees/</span><span class="badge badge--restricted">Restricted</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SECURITY ============================== -->
+    <section class="section" id="security" aria-labelledby="security-title">
+      <div class="container security">
+        <header class="section__head section__head--left reveal">
+          <p class="kicker">Security</p>
+          <h2 id="security-title" class="section__title">Fails closed, by default</h2>
+          <p class="section__lead">The safe answer is the default answer. Anything the system can’t place gets the lowest clearance or the highest protection.</p>
+        </header>
+        <ul class="checklist">
+          <li class="reveal"><b>Unknown role?</b> Treated as a guest.</li>
+          <li class="reveal"><b>Folder without a level?</b> Treated as restricted.</li>
+          <li class="reveal"><b>No API keys configured?</b> The API refuses every request.</li>
+          <li class="reveal"><b>System messages in chat history?</b> Rejected before they reach the model.</li>
+          <li class="reveal"><b>Too many requests?</b> Rate-limited per API key.</li>
+          <li class="reveal"><b>Model provider down?</b> A clean error, never a stack trace.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== USE CASES (testimonial cards) ============================== -->
+    <section class="section section--subtle" id="use-cases" aria-labelledby="usecases-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">Who it’s for</p>
+          <h2 id="usecases-title" class="section__title">Built for the teams that answer questions all day</h2>
+        </header>
+        <div class="quotes">
+          <figure class="quote reveal">
+            <p class="quote__text">Managers cleared for contracts ask “What does the Roadway contract say about the term?” and get the answer with the clause cited.</p>
+            <figcaption><span class="avatar avatar--a" aria-hidden="true">SO</span><span><b>Sales operations</b><span class="quote__role">Contracts and pricing</span></span></figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <p class="quote__text">HR records stay restricted to HR. Everyone else can still ask about benefits, culture and careers from the public company documents.</p>
+            <figcaption><span class="avatar avatar--b" aria-hidden="true">HR</span><span><b>People teams</b><span class="quote__role">Policies and records</span></span></figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <p class="quote__text">Product questions get one consistent, cited answer instead of five different ones in five different chats.</p>
+            <figcaption><span class="avatar avatar--c" aria-hidden="true">CS</span><span><b>Customer support</b><span class="quote__role">Product knowledge</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq">
+        <header class="section__head section__head--left reveal">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title" class="section__title">Questions, answered</h2>
+          <p class="section__lead">Something missing? The README in the project covers setup, configuration and troubleshooting in detail.</p>
+        </header>
+        <div class="accordion">
+          <details class="reveal">
+            <summary>Where does my data go?</summary>
+            <div class="accordion__body"><p>The index lives on your own server. To answer a question, the relevant passages and the question are sent to the model provider you configure. To keep everything on your own hardware, point it at a local model with Ollama.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>Can someone see a document above their clearance?</summary>
+            <div class="accordion__body"><p>No. The access filter runs inside both searches, before anything is sent to the model. Restricted passages are never retrieved for a lower role, so they can’t leak into an answer. Unknown roles and unmapped folders fail closed.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>Which file types and models are supported?</summary>
+            <div class="accordion__body"><p>PDF, Word (.docx), Markdown and plain text. Any OpenAI-compatible endpoint works for chat and embeddings, including OpenAI, Azure OpenAI, Groq, OpenRouter and Ollama.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>How do people sign in?</summary>
+            <div class="accordion__body"><p>The API maps each API key to a role. The chat UI has a login that maps each user to a role. For larger organisations, put your single sign-on in front of the app.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>What happens when documents change?</summary>
+            <div class="accordion__body"><p>Re-run ingestion. Each file is hashed, so only new and changed files are re-embedded and deleted files are removed. New embeddings are computed before the index changes, so a failed run leaves the old index intact.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>How do I know the answers are good?</summary>
+            <div class="accordion__body"><p>Run the included evaluation: 150 questions with reference answers across seven categories. It reports retrieval quality (MRR, nDCG, keyword coverage) and answer quality judged by a model, so you can compare settings with numbers.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== GET STARTED ============================== -->
+    <section class="section section--cta" id="get-started" aria-labelledby="start-title">
+      <div class="container start">
+        <div class="start__copy reveal">
+          <p class="kicker kicker--light">Get started</p>
+          <h2 id="start-title" class="section__title section__title--light">Running on your machine in minutes</h2>
+          <p class="section__lead section__lead--light">You need <code>uv</code> (it fetches Python 3.11+ if missing) and a key for any OpenAI-compatible provider. The demo knowledge base is included, so you can ask questions straight away.</p>
+          <ul class="start__points">
+            <li>Builds the index in about a minute for the demo data</li>
+            <li>Chat UI and REST API, with interactive API docs</li>
+            <li>Offline test suite, no API key needed</li>
+          </ul>
+        </div>
+        <div class="terminal reveal">
+          <div class="terminal__bar">
+            <span class="terminal__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="terminal__title">Terminal</span>
+            <button class="terminal__copy" type="button" data-copy="#quickstart" aria-live="polite">Copy</button>
+          </div>
+<pre class="terminal__code" id="quickstart" tabindex="0"><code><span class="c"># install (creates .venv from uv.lock)</span>
+uv sync
+<span class="c"># .env: OPENAI_API_KEY=… and DEV_MODE=true (local)</span>
+<span class="c"># index the documents</span>
+uv run python -m rag.ingest
+<span class="c"># chat UI</span>
+uv run python app.py
+<span class="c"># or the REST API (docs at /docs)</span>
+uv run uvicorn api.main:app --port 8000</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="/" aria-label="Enterprise RAG home">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+              <defs><linearGradient id="bm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs>
+              <rect width="32" height="32" rx="8" fill="url(#bm2)"/>
+              <path d="M11 9H8.5v14H11M21 9h2.5v14H21" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16" cy="16" r="2.6" fill="#fff"/>
+            </svg>
+            <span class="brand__name">Enterprise RAG</span>
+          </a>
+          <p class="footer__tagline">Cited answers from your company documents, within each person’s clearance.</p>
+        </div>
+        <nav class="footer__col" aria-label="Product">
+          <h2 class="footer__heading">Product</h2>
+          <a href="/#features">Features</a>
+          <a href="/#how-it-works">How it works</a>
+          <a href="/#security">Security</a>
+          <a href="/#use-cases">Use cases</a>
+        </nav>
+        <nav class="footer__col" aria-label="Resources">
+          <h2 class="footer__heading">Resources</h2>
+          <a href="/#get-started">Quickstart</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <nav class="footer__col" aria-label="Legal">
+          <h2 class="footer__heading">Legal</h2>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> Enterprise RAG. All rights reserved.</p>
+        <p>Demo content uses Insurellm, a fictional company.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

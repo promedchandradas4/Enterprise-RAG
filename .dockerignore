@@ -1,0 +1,24 @@
+# secrets
+**/.env
+**/.env.*
+# local state, virtual envs and caches
+.git/
+.venv/
+storage/
+_notebook_export/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.ruff_cache/
+**/.ipynb_checkpoints/
+results*.json
+# not needed in the API image
+tests/
+project_guide.ipynb
+uv.lock
+docker-compose.yml
+landing/
+final/
+.vscode/
+.cleanup-backup-*.zip
+README.md

@@ -1,0 +1,14 @@
+{
+  "name": "Enterprise RAG",
+  "short_name": "Enterprise RAG",
+  "description": "Cited answers from your company documents, within each person's clearance.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
